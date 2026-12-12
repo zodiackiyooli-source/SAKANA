@@ -96,6 +96,15 @@ export default function SettingsScreen() {
     }
   };
 
+  const handleOpenLegalPage = async (page: 'privacy-policy.html' | 'terms-of-use.html') => {
+    const url = 'https://zodiackiyooli-source.github.io/SAKANA/' + page;
+    try {
+      await Linking.openURL(url);
+    } catch {
+      Alert.alert('Unable to open page', url);
+    }
+  };
+
   const handleClearData = () => {
     if (vibrationEnabled) triggerHaptic('medium', true);
     Alert.alert(t.clearData, t.clearDataConfirm, [
@@ -342,6 +351,24 @@ export default function SettingsScreen() {
           <Text style={[styles.aboutNotice, { color: theme.primaryLight }]}>{t.offlineNotice}</Text>
 
           <View style={[styles.divider, { backgroundColor: theme.cardBorder, marginTop: 14 }]} />
+
+          <TouchableOpacity
+            style={styles.supportRow}
+            onPress={() => handleOpenLegalPage('privacy-policy.html')}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.supportLabel, { color: theme.text }]}>Privacy Policy</Text>
+            <Text style={[styles.supportEmail, { color: theme.gold }]}>Read online</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.supportRow}
+            onPress={() => handleOpenLegalPage('terms-of-use.html')}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.supportLabel, { color: theme.text }]}>Terms of Use</Text>
+            <Text style={[styles.supportEmail, { color: theme.gold }]}>Read online</Text>
+          </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.supportRow}
